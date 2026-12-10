@@ -9731,7 +9731,7 @@ ldr   r0,[sp,0x18]                  ; 0810C026
 lsl   r0,r0,0x1                     ; 0810C028
 add   r7,r4,r0                      ; 0810C02A
 cmp   r4,r7                         ; 0810C02C
-bhs   @@Code0810C048                ; 0810C02E
+bhs   @@Return                      ; 0810C02E
 @@Code0810C030:
 ldrh  r0,[r4]                       ; 0810C030
 ldrh  r1,[r6]                       ; 0810C032
@@ -9744,7 +9744,7 @@ add   r6,0x2                        ; 0810C040
 add   r4,0x2                        ; 0810C042
 cmp   r4,r7                         ; 0810C044
 blo   @@Code0810C030                ; 0810C046
-@@Code0810C048:
+@@Return:
 pop   {r3}                          ; 0810C048
 mov   r8,r3                         ; 0810C04A
 pop   {r4-r7}                       ; 0810C04C
@@ -9755,22 +9755,22 @@ bx    r0                            ; 0810C050
 Sub0810C054:
 ldr   r1,=0x04000202                ; 0810C054
 mov   r0,0x2                        ; 0810C056
-strh  r0,[r1]                       ; 0810C058
+strh  r0,[r1]                       ; 0810C058  request H-blank
 bx    lr                            ; 0810C05A
 .pool                               ; 0810C05C
 
 Sub0810C060:
 mov   r1,0x80                       ; 0810C060
-lsl   r1,r1,0x13                    ; 0810C062
-ldr   r2,=0x3701                    ; 0810C064
+lsl   r1,r1,0x13                    ; 0810C062  r1 = 04000000
+ldr   r2,=0x3701                    ; 0810C064  0b0011011100000001
 mov   r0,r2                         ; 0810C066
-strh  r0,[r1]                       ; 0810C068
-add   r1,0x4                        ; 0810C06A
+strh  r0,[r1]                       ; 0810C068  set LCD control register
+add   r1,0x4                        ; 0810C06A  r1 = 04000004
 mov   r0,0x8                        ; 0810C06C
 strh  r0,[r1]                       ; 0810C06E
 ldr   r1,=0x04000202                ; 0810C070
 mov   r0,0x2                        ; 0810C072
-strh  r0,[r1]                       ; 0810C074
+strh  r0,[r1]                       ; 0810C074  request H-blank
 bx    lr                            ; 0810C076
 .pool                               ; 0810C078
 
@@ -9809,7 +9809,7 @@ ldr   r2,=0x7FFF                    ; 0810C0C6
 mov   r0,r2                         ; 0810C0C8
 strh  r0,[r1]                       ; 0810C0CA  set color 26 to white
 ldr   r1,=0x03002200                ; 0810C0CC
-ldr   r0,=0x48F9                    ; 0810C0CE
+ldr   r0,=0x48F9                    ; 0810C0CE  03006AF9
 add   r2,r1,r0                      ; 0810C0D0
 mov   r0,0x1                        ; 0810C0D2
 strb  r0,[r2]                       ; 0810C0D4
@@ -9823,7 +9823,7 @@ orr   r0,r1                         ; 0810C0E2
 strh  r0,[r2]                       ; 0810C0E4
 ldr   r1,=0x04000202                ; 0810C0E6
 mov   r0,0x2                        ; 0810C0E8
-strh  r0,[r1]                       ; 0810C0EA
+strh  r0,[r1]                       ; 0810C0EA  request H-blank
 bx    lr                            ; 0810C0EC
 .pool                               ; 0810C0EE
 
@@ -9832,13 +9832,13 @@ push  {r4,lr}                       ; 0810C10C
 ldr   r3,=0x04000006                ; 0810C10E
 ldrh  r0,[r3]                       ; 0810C110
 cmp   r0,0x9F                       ; 0810C112
-bhi   @@Code0810C154                ; 0810C114
+bhi   @@Return                      ; 0810C114
 ldr   r1,=0x03002200                ; 0810C116
 ldr   r2,=0x4A0A                    ; 0810C118
 add   r0,r1,r2                      ; 0810C11A
 ldrb  r0,[r0]                       ; 0810C11C
 cmp   r0,0x0                        ; 0810C11E
-beq   @@Code0810C154                ; 0810C120
+beq   @@Return                      ; 0810C120
 ldr   r4,=0x48BE                    ; 0810C122
 add   r0,r1,r4                      ; 0810C124
 ldrh  r0,[r0]                       ; 0810C126
@@ -9865,7 +9865,7 @@ strh  r0,[r2]                       ; 0810C14C
 ldr   r1,=0x04000202                ; 0810C14E
 mov   r0,0x2                        ; 0810C150
 strh  r0,[r1]                       ; 0810C152
-@@Code0810C154:
+@@Return:
 pop   {r4}                          ; 0810C154
 pop   {r0}                          ; 0810C156
 bx    r0                            ; 0810C158

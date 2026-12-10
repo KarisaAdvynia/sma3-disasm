@@ -4018,7 +4018,7 @@ neg   r0,r0                         ; 08006726
 and   r0,r1                         ; 08006728
 strb  r0,[r2,0x1]                   ; 0800672A
 ldr   r4,[r6]                       ; 0800672C
-ldr   r1,=Data0816496C              ; 0800672E
+ldr   r1,=LevelSelect_IconSprPalRows; 0800672E
 ldr   r0,=0x03006D70                ; 08006730
 mov   r8,r0                         ; 08006732
 ldr   r0,[r0]                       ; 08006734
@@ -8105,7 +8105,7 @@ bx    r0                            ; 08008D8E
 
 Sub08008DB4:
 push  {r4-r7,lr}                    ; 08008DB4
-ldr   r1,=Data0816496C              ; 08008DB6
+ldr   r1,=LevelSelect_IconSprPalRows; 08008DB6
 ldr   r7,=0x03002200                ; 08008DB8
 ldr   r2,=0x4088                    ; 08008DBA
 add   r0,r7,r2                      ; 08008DBC
@@ -8143,7 +8143,7 @@ add   r0,r0,r1                      ; 08008DFC
 ldrh  r4,[r0]                       ; 08008DFE
 mov   r5,0x0                        ; 08008E00
 mov   r6,r3                         ; 08008E02
-ldr   r0,=Data08165178              ; 08008E04
+ldr   r0,=LevelSelect_Icon24Tilemaps; 08008E04
 mov   r12,r0                        ; 08008E06
 ldr   r1,=0x413C                    ; 08008E08
 add   r7,r7,r1                      ; 08008E0A
@@ -13161,7 +13161,7 @@ ldrb  r0,[r1,0x1]                   ; 0800B92E
 and   r2,r0                         ; 0800B930
 strb  r2,[r1,0x1]                   ; 0800B932
 ldr   r3,[r5]                       ; 0800B934
-ldr   r0,=Data0816496C              ; 0800B936
+ldr   r0,=LevelSelect_IconSprPalRows; 0800B936
 add   r0,r7,r0                      ; 0800B938
 ldrb  r1,[r0]                       ; 0800B93A
 lsl   r1,r1,0x4                     ; 0800B93C
@@ -13652,7 +13652,7 @@ lsl   r0,r0,0x1                     ; 0800BDD8
 add   r0,r0,r1                      ; 0800BDDA
 ldrh  r4,[r0]                       ; 0800BDDC
 mov   r5,0x0                        ; 0800BDDE
-ldr   r0,=Data08165178              ; 0800BDE0
+ldr   r0,=LevelSelect_Icon24Tilemaps; 0800BDE0
 mov   r12,r0                        ; 0800BDE2
 ldr   r1,=0x413C                    ; 0800BDE4
 add   r7,r2,r1                      ; 0800BDE6
@@ -13816,7 +13816,7 @@ bls   @@Code0800BF4C                ; 0800BF66
 @@Code0800BF68:
 ldr   r0,=0x03006D70                ; 0800BF68
 ldr   r1,[r0]                       ; 0800BF6A
-ldr   r2,=Data0816496C              ; 0800BF6C
+ldr   r2,=LevelSelect_IconSprPalRows; 0800BF6C
 ldr   r0,=0x03002200                ; 0800BF6E
 ldr   r3,=0x4088                    ; 0800BF70
 add   r0,r0,r3                      ; 0800BF72
@@ -14520,7 +14520,7 @@ lsl   r0,r0,0x1                     ; 0800C618
 add   r0,r0,r1                      ; 0800C61A
 ldrh  r4,[r0]                       ; 0800C61C
 mov   r5,0x0                        ; 0800C61E
-ldr   r0,=Data08165178              ; 0800C620
+ldr   r0,=LevelSelect_Icon24Tilemaps; 0800C620
 mov   r9,r0                         ; 0800C622
 ldr   r1,=0x0300633C                ; 0800C624
 mov   r8,r1                         ; 0800C626
@@ -14593,7 +14593,7 @@ ldrb  r0,[r1]                       ; 0800C6AC
 add   r0,0x1                        ; 0800C6AE
 strb  r0,[r1]                       ; 0800C6B0
 @@Code0800C6B2:
-ldr   r3,=Data0816496C              ; 0800C6B2
+ldr   r3,=LevelSelect_IconSprPalRows; 0800C6B2
 ldr   r2,=0x03002200                ; 0800C6B4
 ldr   r1,=0x413C                    ; 0800C6B6
 add   r0,r2,r1                      ; 0800C6B8
@@ -14655,7 +14655,7 @@ lsl   r0,r0,0x18                    ; 0800C758
 asr   r0,r0,0x18                    ; 0800C75A
 cmp   r0,0x0                        ; 0800C75C
 bge   @@Code0800C7B0                ; 0800C75E
-ldr   r0,=Data0816496C              ; 0800C760
+ldr   r0,=LevelSelect_IconSprPalRows; 0800C760
 add   r0,r2,r0                      ; 0800C762
 ldrb  r1,[r0]                       ; 0800C764
 mov   r0,r1                         ; 0800C766
@@ -15684,7 +15684,7 @@ mov   r6,r9                         ; 0800D0EC
 mov   r5,r8                         ; 0800D0EE
 push  {r5-r7}                       ; 0800D0F0
 bl    Sub0800B59C                   ; 0800D0F2
-ldr   r0,=Data08165178              ; 0800D0F6
+ldr   r0,=LevelSelect_Icon24Tilemaps; 0800D0F6
 mov   r9,r0                         ; 0800D0F8
 ldr   r2,=0x03002200                ; 0800D0FA
 ldr   r1,=0x413C                    ; 0800D0FC
@@ -16823,7 +16823,7 @@ lsr   r1,r1,0x1                     ; 0800DB94
 add   r1,r1,r2                      ; 0800DB96
 lsl   r1,r1,0x10                    ; 0800DB98
 lsr   r1,r1,0x10                    ; 0800DB9A
-ldr   r0,=Data0816496C              ; 0800DB9C
+ldr   r0,=LevelSelect_IconSprPalRows; 0800DB9C
 add   r0,r1,r0                      ; 0800DB9E
 ldrb  r5,[r0]                       ; 0800DBA0
 ldr   r2,=0x496D                    ; 0800DBA2
@@ -16967,7 +16967,7 @@ lsr   r0,r0,0x1                     ; 0800DCEC
 add   r0,r0,r1                      ; 0800DCEE
 lsl   r0,r0,0x10                    ; 0800DCF0
 lsr   r4,r0,0x10                    ; 0800DCF2
-ldr   r0,=Data0816496C              ; 0800DCF4
+ldr   r0,=LevelSelect_IconSprPalRows; 0800DCF4
 add   r0,r4,r0                      ; 0800DCF6
 ldrb  r3,[r0]                       ; 0800DCF8
 ldr   r0,=0x496D                    ; 0800DCFA
@@ -17538,7 +17538,7 @@ ldrh  r3,[r0,0x12]                  ; 0800E254
 mov   r4,0x0                        ; 0800E256
 mov   r0,r1                         ; 0800E258
 add   r0,0x9                        ; 0800E25A
-ldr   r1,=Data08165178              ; 0800E25C
+ldr   r1,=LevelSelect_Icon24Tilemaps; 0800E25C
 lsl   r0,r0,0x1                     ; 0800E25E
 add   r0,r0,r1                      ; 0800E260
 ldrh  r0,[r0]                       ; 0800E262
@@ -17584,7 +17584,7 @@ ldrh  r3,[r0,0x14]                  ; 0800E2CE
 mov   r4,0x0                        ; 0800E2D0
 mov   r0,r1                         ; 0800E2D2
 add   r0,0xA                        ; 0800E2D4
-ldr   r1,=Data08165178              ; 0800E2D6
+ldr   r1,=LevelSelect_Icon24Tilemaps; 0800E2D6
 lsl   r0,r0,0x1                     ; 0800E2D8
 add   r0,r0,r1                      ; 0800E2DA
 ldrh  r0,[r0]                       ; 0800E2DC
@@ -18290,7 +18290,7 @@ lsl   r0,r0,0x1                     ; 0800E984
 add   r0,r0,r1                      ; 0800E986
 ldrh  r4,[r0]                       ; 0800E988
 mov   r5,0x0                        ; 0800E98A
-ldr   r0,=Data08165178              ; 0800E98C
+ldr   r0,=LevelSelect_Icon24Tilemaps; 0800E98C
 mov   r9,r0                         ; 0800E98E
 ldr   r1,=0x0300633C                ; 0800E990
 mov   r8,r1                         ; 0800E992
@@ -18363,7 +18363,7 @@ ldrb  r0,[r1]                       ; 0800EA18
 add   r0,0x1                        ; 0800EA1A
 strb  r0,[r1]                       ; 0800EA1C
 @@Code0800EA1E:
-ldr   r3,=Data0816496C              ; 0800EA1E
+ldr   r3,=LevelSelect_IconSprPalRows; 0800EA1E
 ldr   r2,=0x03002200                ; 0800EA20
 ldr   r1,=0x413C                    ; 0800EA22
 add   r0,r2,r1                      ; 0800EA24
@@ -18425,7 +18425,7 @@ lsl   r0,r0,0x18                    ; 0800EAC4
 asr   r0,r0,0x18                    ; 0800EAC6
 cmp   r0,0x0                        ; 0800EAC8
 bge   @@Code0800EB1C                ; 0800EACA
-ldr   r0,=Data0816496C              ; 0800EACC
+ldr   r0,=LevelSelect_IconSprPalRows; 0800EACC
 add   r0,r2,r0                      ; 0800EACE
 ldrb  r1,[r0]                       ; 0800EAD0
 mov   r0,r1                         ; 0800EAD2
@@ -18967,7 +18967,7 @@ lsl   r0,r4,0x1                     ; 0800EFAE
 add   r0,r0,r1                      ; 0800EFB0
 ldrh  r6,[r0]                       ; 0800EFB2
 mov   r5,0x0                        ; 0800EFB4
-ldr   r1,=Data08165178              ; 0800EFB6
+ldr   r1,=LevelSelect_Icon24Tilemaps; 0800EFB6
 lsl   r0,r2,0x1                     ; 0800EFB8
 add   r0,r0,r1                      ; 0800EFBA
 ldrh  r7,[r0]                       ; 0800EFBC
@@ -19025,7 +19025,7 @@ bhi   @@Code0800F09E                ; 0800F020
 mov   r1,r10                        ; 0800F022
 add   r0,r1,r3                      ; 0800F024
 lsl   r7,r0,0x2                     ; 0800F026
-ldr   r2,=Data08165178              ; 0800F028
+ldr   r2,=LevelSelect_Icon24Tilemaps; 0800F028
 mov   r10,r2                        ; 0800F02A
 mov   r12,r7                        ; 0800F02C
 @@Code0800F02E:
@@ -26034,7 +26034,7 @@ lsr   r1,r1,0x19                    ; 08013194
 add   r1,r1,r2                      ; 08013196
 lsl   r1,r1,0x10                    ; 08013198
 lsr   r1,r1,0x10                    ; 0801319A
-ldr   r2,=Data08165178              ; 0801319C
+ldr   r2,=LevelSelect_Icon24Tilemaps; 0801319C
 lsl   r0,r1,0x1                     ; 0801319E
 add   r0,r0,r2                      ; 080131A0
 ldrh  r0,[r0]                       ; 080131A2
@@ -26186,7 +26186,7 @@ lsr   r0,r0,0x19                    ; 080132FC
 add   r0,r0,r1                      ; 080132FE
 lsl   r0,r0,0x10                    ; 08013300
 lsr   r4,r0,0x10                    ; 08013302
-ldr   r1,=Data08165178              ; 08013304
+ldr   r1,=LevelSelect_Icon24Tilemaps; 08013304
 lsl   r0,r4,0x1                     ; 08013306
 add   r0,r0,r1                      ; 08013308
 ldrh  r0,[r0]                       ; 0801330A

@@ -2866,40 +2866,41 @@ pop   {r0}                          ; 080FE6BA
 bx    r0                            ; 080FE6BC
 .pool                               ; 080FE6BE
 
-Sub080FE6C8:
+YITitle_AddStarsToTilemap:
+; add completion stars to layer 1 tilemap
 push  {r4-r7,lr}                    ; 080FE6C8
 mov   r7,r8                         ; 080FE6CA
 push  {r7}                          ; 080FE6CC
-ldr   r2,=0x0600200C                ; 080FE6CE
-mov   r4,0x0                        ; 080FE6D0
-ldr   r0,=0x03E7                    ; 080FE6D2
-mov   r12,r0                        ; 080FE6D4
-ldr   r3,=0x0202C8A4                ; 080FE6D6
-ldr   r1,=0x0600204C                ; 080FE6D8
+ldr   r2,=0x0600200C                ; 080FE6CE  r2: VRAM address of top-left star tile
+mov   r4,0x0                        ; 080FE6D0  r4: loop index
+ldr   r0,=0x03E7                    ; 080FE6D2  999dec
+mov   r12,r0                        ; 080FE6D4  r12 = 999dec
+ldr   r3,=0x0202C8A4                ; 080FE6D6  pointer to world high score totals
+ldr   r1,=0x0600204C                ; 080FE6D8  r1: VRAM address of bottom-left star tile
 ldr   r7,=0x210B                    ; 080FE6DA
-mov   r8,r7                         ; 080FE6DC
+mov   r8,r7                         ; 080FE6DC  r8 = 210B: top-left tile
 ldr   r0,=0x210C                    ; 080FE6DE
-mov   r6,r0                         ; 080FE6E0
+mov   r6,r0                         ; 080FE6E0  r6 = 210C: top-right tile
 add   r7,0x10                       ; 080FE6E2
-mov   r5,r7                         ; 080FE6E4
-@@Code080FE6E6:
-ldrh  r0,[r3]                       ; 080FE6E6
+mov   r5,r7                         ; 080FE6E4  r5 = 211B: bottom-left tile
+@@Loop:
+ldrh  r0,[r3]                       ; 080FE6E6  current world's high score
 cmp   r0,r12                        ; 080FE6E8
-bls   @@Code080FE6FA                ; 080FE6EA
+bls   @@SkipWorld                   ; 080FE6EA
 mov   r0,r8                         ; 080FE6EC
-strh  r0,[r2]                       ; 080FE6EE
-strh  r6,[r2,0x2]                   ; 080FE6F0
-strh  r5,[r1]                       ; 080FE6F2
-ldr   r7,=0x211C                    ; 080FE6F4
+strh  r0,[r2]                       ; 080FE6EE  set top-left tile
+strh  r6,[r2,0x2]                   ; 080FE6F0  set top-right tile
+strh  r5,[r1]                       ; 080FE6F2  set bottom-left tile
+ldr   r7,=0x211C                    ; 080FE6F4  211C: bottom-right tile
 mov   r0,r7                         ; 080FE6F6
-strh  r0,[r1,0x2]                   ; 080FE6F8
-@@Code080FE6FA:
-add   r1,0x6                        ; 080FE6FA
-add   r2,0x6                        ; 080FE6FC
-add   r3,0x2                        ; 080FE6FE
-add   r4,0x1                        ; 080FE700
-cmp   r4,0x5                        ; 080FE702
-bls   @@Code080FE6E6                ; 080FE704
+strh  r0,[r1,0x2]                   ; 080FE6F8  set bottom-right tile
+@@SkipWorld:
+add   r1,0x6                        ; 080FE6FA  adjust top-left tile address
+add   r2,0x6                        ; 080FE6FC  adjust bottom-left tile address
+add   r3,0x2                        ; 080FE6FE  adjust world high score total offset
+add   r4,0x1                        ; 080FE700  increment loop index
+cmp   r4,0x5                        ; 080FE702  loop across 6 worlds
+bls   @@Loop                        ; 080FE704
 pop   {r3}                          ; 080FE706
 mov   r8,r3                         ; 080FE708
 pop   {r4-r7}                       ; 080FE70A
@@ -3039,7 +3040,7 @@ ldr   r0,=YITitle_L1_Tilemap_LZ77   ; 080FE840  pointer to layer 1 (logo) tilema
 mov   r1,r4                         ; 080FE842
 bl    swi_LZ77_VRAM                 ; 080FE844  LZ77 decompress (VRAM)
 @@Code080FE848:
-bl    Sub080FE6C8                   ; 080FE848
+bl    YITitle_AddStarsToTilemap     ; 080FE848
 mov   r0,sp                         ; 080FE84C
 add   r0,0xA                        ; 080FE84E
 ldr   r2,=0x01BF                    ; 080FE850

@@ -13,14 +13,14 @@ lsl   r1,r1,0x18                    ; 080E61D0
 lsr   r1,r1,0x18                    ; 080E61D2
 strb  r1,[r0]                       ; 080E61D4
 cmp   r1,0x2                        ; 080E61D6
-bne   @@Code080E61FA                ; 080E61D8
+bne   @@Return                      ; 080E61D8
 ldr   r4,=0x03007240                ; 080E61DA  Normal gameplay IWRAM (Ptr to 0300220C)
 ldr   r0,[r4]                       ; 080E61DC
 ldr   r1,=0x29BA                    ; 080E61DE
 add   r0,r0,r1                      ; 080E61E0
 ldrb  r0,[r0]                       ; 080E61E2
 cmp   r0,0x0                        ; 080E61E4
-beq   @@Code080E61FA                ; 080E61E6
+beq   @@Return                      ; 080E61E6
 ldr   r1,=0x03006258                ; 080E61E8
 mov   r0,0x44                       ; 080E61EA
 bl    PlayYISound                   ; 080E61EC
@@ -29,7 +29,7 @@ ldr   r0,[r4]                       ; 080E61F2
 ldr   r2,=0x29BE                    ; 080E61F4
 add   r0,r0,r2                      ; 080E61F6
 strh  r1,[r0]                       ; 080E61F8
-@@Code080E61FA:
+@@Return:
 pop   {r4}                          ; 080E61FA
 pop   {r0}                          ; 080E61FC
 bx    r0                            ; 080E61FE
@@ -49,7 +49,7 @@ add   r4,r2,r0                      ; 080E6226
 mov   r0,0xFF                       ; 080E6228
 and   r4,r0                         ; 080E622A
 cmp   r4,0x0                        ; 080E622C
-beq   @@Code080E6292                ; 080E622E
+beq   @@Return                      ; 080E622E
 ldr   r0,=0x03002200                ; 080E6230
 sub   r1,r4,0x1                     ; 080E6232
 ldr   r2,=0x408A                    ; 080E6234
@@ -91,7 +91,7 @@ cmp   r2,0x0                        ; 080E6274
 beq   @@Code080E6288                ; 080E6276
 sub   r0,r2,0x1                     ; 080E6278
 strb  r0,[r6]                       ; 080E627A
-b     @@Code080E6292                ; 080E627C
+b     @@Return                      ; 080E627C
 .pool                               ; 080E627E
 
 @@Code080E6288:
@@ -100,7 +100,7 @@ add   r1,0x25                       ; 080E628A
 ldrb  r0,[r1]                       ; 080E628C
 sub   r0,0x1                        ; 080E628E
 strb  r0,[r1]                       ; 080E6290
-@@Code080E6292:
+@@Return:
 pop   {r3}                          ; 080E6292
 mov   r8,r3                         ; 080E6294
 pop   {r4-r7}                       ; 080E6296
@@ -464,7 +464,7 @@ ldrb  r1,[r0]                       ; 080E65C8
 mov   r8,r0                         ; 080E65CA
 cmp   r1,0x0                        ; 080E65CC
 bne   @@Code080E65D2                ; 080E65CE
-b     @@Code080E6780                ; 080E65D0
+b     @@Return                      ; 080E65D0
 @@Code080E65D2:
 sub   r0,r1,0x1                     ; 080E65D2
 lsl   r0,r0,0x10                    ; 080E65D4
@@ -586,7 +586,7 @@ ldr   r1,=0x29BA                    ; 080E66C4
 add   r2,r0,r1                      ; 080E66C6
 ldrh  r1,[r2]                       ; 080E66C8
 cmp   r1,0x0                        ; 080E66CA
-bne   @@Code080E6780                ; 080E66CC
+bne   @@Return                      ; 080E66CC
 ldr   r3,=0x03002200                ; 080E66CE
 ldr   r1,=0x47C0                    ; 080E66D0
 add   r0,r3,r1                      ; 080E66D2
@@ -594,7 +594,7 @@ ldrh  r1,[r0]                       ; 080E66D4
 mov   r0,0x1                        ; 080E66D6
 and   r0,r1                         ; 080E66D8
 cmp   r0,0x0                        ; 080E66DA
-beq   @@Code080E6780                ; 080E66DC
+beq   @@Return                      ; 080E66DC
 mov   r0,r7                         ; 080E66DE
 add   r0,0x24                       ; 080E66E0
 ldrb  r1,[r0]                       ; 080E66E2
@@ -617,7 +617,7 @@ ldrb  r1,[r0]                       ; 080E6702
 strh  r1,[r2]                       ; 080E6704
 cmp   r1,0x0                        ; 080E6706
 beq   @@Code080E6716                ; 080E6708
-ldr   r0,=CodePtrs081946C4          ; 080E670A
+ldr   r0,=InvItem_OnTry_CodePtrs    ; 080E670A
 lsl   r1,r1,0x2                     ; 080E670C
 add   r1,r1,r0                      ; 080E670E
 ldr   r0,[r1]                       ; 080E6710
@@ -640,14 +640,14 @@ mov   r1,0x0                        ; 080E6732
 strh  r1,[r0]                       ; 080E6734
 mov   r0,r7                         ; 080E6736
 bl    Sub080E6214                   ; 080E6738
-b     @@Code080E6780                ; 080E673C
+b     @@Return                      ; 080E673C
 .pool                               ; 080E673E
 
 @@Code080E6778:
 ldr   r1,=0x03006258                ; 080E6778
 mov   r0,0x5D                       ; 080E677A
 bl    PlayYISound                   ; 080E677C
-@@Code080E6780:
+@@Return:
 pop   {r3-r5}                       ; 080E6780
 mov   r8,r3                         ; 080E6782
 mov   r9,r4                         ; 080E6784
@@ -674,7 +674,7 @@ add   r0,0x1                        ; 080E67AC
 strb  r0,[r2]                       ; 080E67AE
 ldrb  r1,[r2]                       ; 080E67B0
 cmp   r1,0x1F                       ; 080E67B2
-bls   @@Code080E67D6                ; 080E67B4
+bls   @@Return_0                    ; 080E67B4
 mov   r0,0x0                        ; 080E67B6
 strb  r0,[r2]                       ; 080E67B8
 @@Code080E67BA:
@@ -690,7 +690,7 @@ mov   r0,r4                         ; 080E67CA
 bl    Sub080E61BC                   ; 080E67CC
 mov   r0,r4                         ; 080E67D0
 bl    Sub080E61BC                   ; 080E67D2
-@@Code080E67D6:
+@@Return_0:
 mov   r0,0x0                        ; 080E67D6
 pop   {r4}                          ; 080E67D8
 pop   {r1}                          ; 080E67DA
@@ -726,11 +726,11 @@ bne   @@Code080E6822                ; 080E6818
 mov   r0,0x6                        ; 080E681A
 and   r0,r1                         ; 080E681C
 cmp   r0,0x0                        ; 080E681E
-beq   @@Code080E6854                ; 080E6820
+beq   @@Return_0                    ; 080E6820
 @@Code080E6822:
 mov   r0,r4                         ; 080E6822
 bl    Sub080E61BC                   ; 080E6824
-b     @@Code080E6854                ; 080E6828
+b     @@Return_0                    ; 080E6828
 .pool                               ; 080E682A
 
 @@Code080E6840:
@@ -740,10 +740,10 @@ ldrh  r1,[r0]                       ; 080E6844
 mov   r0,0x6                        ; 080E6846
 and   r0,r1                         ; 080E6848
 cmp   r0,0x0                        ; 080E684A
-beq   @@Code080E6854                ; 080E684C
+beq   @@Return_0                    ; 080E684C
 mov   r0,r4                         ; 080E684E
 bl    Sub080E61BC                   ; 080E6850
-@@Code080E6854:
+@@Return_0:
 mov   r0,0x0                        ; 080E6854
 pop   {r4-r5}                       ; 080E6856
 pop   {r1}                          ; 080E6858
@@ -792,12 +792,12 @@ beq   @@Code080E68C4                ; 080E68B8
 mov   r0,r2                         ; 080E68BA
 mov   r1,0x1                        ; 080E68BC
 bl    Sub080E79A0                   ; 080E68BE
-b     @@Code080E68CC                ; 080E68C2
+b     @@Return_0                    ; 080E68C2
 @@Code080E68C4:
 mov   r0,r2                         ; 080E68C4
 mov   r1,0x1                        ; 080E68C6
 bl    Sub080E7A6C                   ; 080E68C8
-@@Code080E68CC:
+@@Return_0:
 mov   r0,0x0                        ; 080E68CC
 pop   {r1}                          ; 080E68CE
 bx    r1                            ; 080E68D0
@@ -1281,94 +1281,95 @@ add   r1,r2,0x1                     ; 080E6CCA  r1 = world number (1 to 6)
 ldr   r3,=0x02015508                ; 080E6CCC
 mov   r12,r3                        ; 080E6CCE
 ldr   r3,=InvGoalScr_DigitTilesUpper; 080E6CD0
-lsl   r1,r1,0x1                     ; 080E6CD2
+lsl   r1,r1,0x1                     ; 080E6CD2  index with world number
 add   r0,r1,r3                      ; 080E6CD4
 ldrh  r0,[r0]                       ; 080E6CD6
 add   r0,0x80                       ; 080E6CD8
 mov   r4,r12                        ; 080E6CDA
-strh  r0,[r4]                       ; 080E6CDC
+strh  r0,[r4]                       ; 080E6CDC  store to tilemap buffer
 ldr   r7,=0x02015548                ; 080E6CDE
 mov   r8,r7                         ; 080E6CE0
 ldr   r4,=InvGoalScr_DigitTilesLower; 080E6CE2
-add   r1,r1,r4                      ; 080E6CE4
+add   r1,r1,r4                      ; 080E6CE4  index with world number
 ldrh  r0,[r1]                       ; 080E6CE6
 add   r0,0x80                       ; 080E6CE8
 mov   r1,r8                         ; 080E6CEA
 strh  r0,[r1]                       ; 080E6CEC
-ldr   r1,=0x0201554A                ; 080E6CEE
-ldr   r7,=0x01C1                    ; 080E6CF0
+ldr   r1,=0x0201554A                ; 080E6CEE  store to tilemap buffer
+ldr   r7,=0x01C1                    ; 080E6CF0  "-" tile
 mov   r0,r7                         ; 080E6CF2
-strh  r0,[r1]                       ; 080E6CF4
-lsl   r0,r2,0x1                     ; 080E6CF6
-add   r0,r0,r2                      ; 080E6CF8
-lsl   r0,r0,0x2                     ; 080E6CFA
-ldrh  r2,[r5]                       ; 080E6CFC
-sub   r0,r2,r0                      ; 080E6CFE
-add   r0,0x1                        ; 080E6D00
+strh  r0,[r1]                       ; 080E6CF4  store to tilemap buffer
+lsl   r0,r2,0x1                     ; 080E6CF6  world number (0 to 5) *2
+add   r0,r0,r2                      ; 080E6CF8  world number (0 to 5) *3
+lsl   r0,r0,0x2                     ; 080E6CFA  world number (0 to 5) *C
+ldrh  r2,[r5]                       ; 080E6CFC  r2 = level ID
+sub   r0,r2,r0                      ; 080E6CFE  subtract world*C
+add   r0,0x1                        ; 080E6D00  level number within current world (1 to C)
 lsl   r0,r0,0x10                    ; 080E6D02
 ldr   r5,=0x0201550C                ; 080E6D04
-lsr   r0,r0,0xF                     ; 080E6D06
-add   r3,r0,r3                      ; 080E6D08
+lsr   r0,r0,0xF                     ; 080E6D06  level number *2
+add   r3,r0,r3                      ; 080E6D08  index upper digit tiles with level number
 ldrh  r1,[r3]                       ; 080E6D0A
 add   r1,0x80                       ; 080E6D0C
-strh  r1,[r5]                       ; 080E6D0E
+strh  r1,[r5]                       ; 080E6D0E  store to tilemap buffer
 ldr   r3,=0x0201554C                ; 080E6D10
-add   r0,r0,r4                      ; 080E6D12
+add   r0,r0,r4                      ; 080E6D12  index lower digit tiles with level number
 ldrh  r0,[r0]                       ; 080E6D14
 add   r0,0x80                       ; 080E6D16
-strh  r0,[r3]                       ; 080E6D18
+strh  r0,[r3]                       ; 080E6D18  store to tilemap buffer
 lsl   r2,r2,0x10                    ; 080E6D1A
-lsr   r2,r2,0x10                    ; 080E6D1C
-cmp   r2,0xB                        ; 080E6D1E
-bne   @@Code080E6D46                ; 080E6D20
-ldr   r0,=0x0189                    ; 080E6D22
+lsr   r2,r2,0x10                    ; 080E6D1C  level ID
+cmp   r2,0xB                        ; 080E6D1E  0B: intro level
+bne   @@NotIntroLevel               ; 080E6D20
+                                    ;          \ runs if intro level
+ldr   r0,=0x0189                    ; 080E6D22  "0" top half
 mov   r1,r0                         ; 080E6D24
 mov   r2,r12                        ; 080E6D26
 strh  r1,[r2]                       ; 080E6D28
-ldr   r4,=0x0199                    ; 080E6D2A
+ldr   r4,=0x0199                    ; 080E6D2A  "0" bottom half
 mov   r0,r4                         ; 080E6D2C
 mov   r7,r8                         ; 080E6D2E
 strh  r0,[r7]                       ; 080E6D30
 strh  r1,[r5]                       ; 080E6D32
 strh  r0,[r3]                       ; 080E6D34
 ldr   r1,=0x02015530                ; 080E6D36
-ldr   r2,=0x01FF                    ; 080E6D38
+ldr   r2,=0x01FF                    ; 080E6D38  blank tile
 mov   r0,r2                         ; 080E6D3A
 strh  r0,[r1]                       ; 080E6D3C
 add   r1,0x40                       ; 080E6D3E
-add   r4,0xC7                       ; 080E6D40
+add   r4,0xC7                       ; 080E6D40  0260: curved dash tile
 mov   r0,r4                         ; 080E6D42
-strh  r0,[r1]                       ; 080E6D44
-@@Code080E6D46:
+strh  r0,[r1]                       ; 080E6D44 / replace high score with a curved dash
+@@NotIntroLevel:
 ldr   r7,=0x413E                    ; 080E6D46
-add   r0,r6,r7                      ; 080E6D48
-ldrh  r0,[r0]                       ; 080E6D4A
-cmp   r0,0x10                       ; 080E6D4C
-beq   @@Code080E6D54                ; 080E6D4E
-cmp   r0,0x12                       ; 080E6D50
-bne   @@Code080E6D60                ; 080E6D52
-@@Code080E6D54:
-ldr   r1,=0x0261                    ; 080E6D54
+add   r0,r6,r7                      ; 080E6D48  0300633E
+ldrh  r0,[r0]                       ; 080E6D4A  cursor position within current world
+cmp   r0,0x10                       ; 080E6D4C  10: Secret
+beq   @@ExtraOrSecret               ; 080E6D4E
+cmp   r0,0x12                       ; 080E6D50  12: Extra
+bne   @@NotExtraOrSecret            ; 080E6D52
+@@ExtraOrSecret:
+ldr   r1,=0x0261                    ; 080E6D54 \ replace level number with star tile
 mov   r0,r1                         ; 080E6D56
 strh  r0,[r5]                       ; 080E6D58
 ldr   r2,=0x0271                    ; 080E6D5A
 mov   r0,r2                         ; 080E6D5C
-strh  r0,[r3]                       ; 080E6D5E
-@@Code080E6D60:
+strh  r0,[r3]                       ; 080E6D5E /
+@@NotExtraOrSecret:
 ldr   r0,=0x03002200                ; 080E6D60
 ldr   r3,=0x4088                    ; 080E6D62
-add   r1,r0,r3                      ; 080E6D64
+add   r1,r0,r3                      ; 080E6D64  r1 = 03006288
 ldr   r4,=0x4908                    ; 080E6D66
-add   r0,r0,r4                      ; 080E6D68
-ldrh  r1,[r1]                       ; 080E6D6A
-add   r0,r0,r1                      ; 080E6D6C
-ldrb  r0,[r0]                       ; 080E6D6E
+add   r0,r0,r4                      ; 080E6D68  03006B08
+ldrh  r1,[r1]                       ; 080E6D6A  level ID
+add   r0,r0,r1                      ; 080E6D6C  index with level ID
+ldrb  r0,[r0]                       ; 080E6D6E  current level's high score
 cmp   r0,0x1                        ; 080E6D70
 bls   @@Return                      ; 080E6D72
-ldr   r1,=0x02015574                ; 080E6D74
-ldr   r7,=0x01EF                    ; 080E6D76
+ldr   r1,=0x02015574                ; 080E6D74 \ if high score >1, use "Pts" not "Pt"
+ldr   r7,=0x01EF                    ; 080E6D76  "ts" tile (for "Pts")
 mov   r0,r7                         ; 080E6D78
-strh  r0,[r1]                       ; 080E6D7A
+strh  r0,[r1]                       ; 080E6D7A /
 @@Return:
 add   sp,0x4                        ; 080E6D7C
 pop   {r3}                          ; 080E6D7E
@@ -1433,18 +1434,18 @@ add   r0,r0,r1                      ; 080E6E68  index with world number
 ldrh  r2,[r0]                       ; 080E6E6A  world high score total
 cmp   r2,0x1                        ; 080E6E6C
 bls   @@Code080E6E78                ; 080E6E6E
-ldr   r1,=0x020154B4                ; 080E6E70
-ldr   r3,=0x01EF                    ; 080E6E72
+ldr   r1,=0x020154B4                ; 080E6E70 \ if high score >1, use "Pts" not "Pt"
+ldr   r3,=0x01EF                    ; 080E6E72  "ts" tile (for "Pts")
 mov   r0,r3                         ; 080E6E74
-strh  r0,[r1]                       ; 080E6E76
+strh  r0,[r1]                       ; 080E6E76 /
 @@Code080E6E78:
 mov   r4,0x0                        ; 080E6E78
 mov   r3,0x0                        ; 080E6E7A
 mov   r0,0xFA                       ; 080E6E7C
-lsl   r0,r0,0x2                     ; 080E6E7E
+lsl   r0,r0,0x2                     ; 080E6E7E  3E8 (1000dec)
 cmp   r2,r0                         ; 080E6E80
-bne   @@Code080E6EF2                ; 080E6E82
-ldr   r1,=0x0201546A                ; 080E6E84
+bne   @@HexDecLoop_Enter            ; 080E6E82
+ldr   r1,=0x0201546A                ; 080E6E84 \ runs if 1000 points
 ldr   r7,=0x0262                    ; 080E6E86
 mov   r0,r7                         ; 080E6E88
 strh  r0,[r1]                       ; 080E6E8A
@@ -1476,10 +1477,10 @@ add   r1,0x40                       ; 080E6EBC
 add   r2,0x11                       ; 080E6EBE
 mov   r0,r2                         ; 080E6EC0
 strh  r0,[r1]                       ; 080E6EC2
-b     @@Return                      ; 080E6EC4
+b     @@Return                      ; 080E6EC4 /
 .pool                               ; 080E6EC6
 
-@@Code080E6EE4:
+@@HexDecLoop_Hundreds:
 mov   r0,r2                         ; 080E6EE4
 sub   r0,0x64                       ; 080E6EE6
 lsl   r0,r0,0x10                    ; 080E6EE8
@@ -1487,13 +1488,13 @@ lsr   r2,r0,0x10                    ; 080E6EEA
 add   r0,r3,0x1                     ; 080E6EEC
 lsl   r0,r0,0x10                    ; 080E6EEE
 lsr   r3,r0,0x10                    ; 080E6EF0
-@@Code080E6EF2:
+@@HexDecLoop_Enter:
 cmp   r2,0x63                       ; 080E6EF2  99dec
-bhi   @@Code080E6EE4                ; 080E6EF4
-lsl   r1,r3,0x1                     ; 080E6EF6 \ for 100, use special tiles
-cmp   r2,0x9                        ; 080E6EF8 /
-bls   @@Code080E6F0E                ; 080E6EFA
-@@Code080E6EFC:
+bhi   @@HexDecLoop_Hundreds         ; 080E6EF4
+lsl   r1,r3,0x1                     ; 080E6EF6
+cmp   r2,0x9                        ; 080E6EF8
+bls   @@HexDecLoop_End              ; 080E6EFA
+@@HexDecLoop_Tens:
 mov   r0,r2                         ; 080E6EFC
 sub   r0,0xA                        ; 080E6EFE
 lsl   r0,r0,0x10                    ; 080E6F00
@@ -1502,8 +1503,8 @@ add   r0,r4,0x1                     ; 080E6F04
 lsl   r0,r0,0x10                    ; 080E6F06
 lsr   r4,r0,0x10                    ; 080E6F08
 cmp   r2,0x9                        ; 080E6F0A
-bhi   @@Code080E6EFC                ; 080E6F0C
-@@Code080E6F0E:
+bhi   @@HexDecLoop_Tens             ; 080E6F0C
+@@HexDecLoop_End:
 mov   r6,r2                         ; 080E6F0E
 ldr   r5,=0x0201546C                ; 080E6F10
 mov   r7,r12                        ; 080E6F12
@@ -1619,12 +1620,12 @@ cmp   r4,0x63                       ; 080E7008  99dec
 bls   @@LessThan100                 ; 080E700A
 mov   r1,0xA                        ; 080E700C \ for 100, use special tiles
 mov   r5,0xB                        ; 080E700E /
-b     @@HexDecLoopEnd               ; 080E7010
+b     @@HexDecLoop_End              ; 080E7010
 .pool                               ; 080E7012
 
 @@LessThan100:
 cmp   r4,0x9                        ; 080E7018
-bls   @@HexDecLoopEnd               ; 080E701A
+bls   @@HexDecLoop_End              ; 080E701A
 @@HexDecLoop:                       ;          \ set r5 to tens digit, r1 to ones digit
 mov   r0,r1                         ; 080E701C
 sub   r0,0xA                        ; 080E701E
@@ -1635,7 +1636,7 @@ lsl   r0,r0,0x10                    ; 080E7026
 lsr   r5,r0,0x10                    ; 080E7028
 cmp   r1,0x9                        ; 080E702A
 bhi   @@HexDecLoop                  ; 080E702C /
-@@HexDecLoopEnd:
+@@HexDecLoop_End:
 mov   r2,0xDC                       ; 080E702E
 lsl   r2,r2,0x1                     ; 080E7030  01B8
 mov   r3,0xEC                       ; 080E7032
@@ -1739,7 +1740,7 @@ mov   r1,0x14                       ; 080E7104 / display 20dec
 @@Code080E7106:
 mov   r5,r1                         ; 080E7106
 cmp   r5,0x9                        ; 080E7108
-bls   @@HexDecLoopEnd               ; 080E710A
+bls   @@HexDecLoop_End              ; 080E710A
 @@HexDecLoop:
 mov   r0,r1                         ; 080E710C \ loop: convert to decimal
 sub   r0,0xA                        ; 080E710E
@@ -1750,7 +1751,7 @@ lsl   r0,r0,0x10                    ; 080E7116
 lsr   r4,r0,0x10                    ; 080E7118
 cmp   r1,0x9                        ; 080E711A
 bhi   @@HexDecLoop                  ; 080E711C /
-@@HexDecLoopEnd:
+@@HexDecLoop_End:
 mov   r2,0xA7                       ; 080E711E
 lsl   r2,r2,0x1                     ; 080E7120  014E
 mov   r3,0xB7                       ; 080E7122
@@ -1798,7 +1799,7 @@ lsl   r6,r6,0x6                     ; 080E7176 / 2000: use palette 2
 @@Code080E7178:                     ;           unlike red coins/flowers, star count is not capped in pause screen
 mov   r1,r4                         ; 080E7178
 cmp   r4,0x9                        ; 080E717A
-bls   @@HexDecLoopEnd               ; 080E717C
+bls   @@HexDecLoop_End              ; 080E717C
 @@HexDecLoop:                       ;          \ loop: convert to decimal
 mov   r0,r1                         ; 080E717E
 sub   r0,0xA                        ; 080E7180
@@ -1809,7 +1810,7 @@ lsl   r0,r0,0x10                    ; 080E7188
 lsr   r5,r0,0x10                    ; 080E718A
 cmp   r1,0x9                        ; 080E718C
 bhi   @@HexDecLoop                  ; 080E718E /
-@@HexDecLoopEnd:
+@@HexDecLoop_End:
 ldr   r2,=0x0145                    ; 080E7190
 ldr   r3,=0x0165                    ; 080E7192
 str   r6,[sp]                       ; 080E7194
@@ -2679,22 +2680,22 @@ mov   r1,r8                         ; 080E7A0A
 strh  r1,[r4]                       ; 080E7A0C
 ldrh  r0,[r5]                       ; 080E7A0E
 cmp   r0,0x1E                       ; 080E7A10
-bls   @@Code080E7A32                ; 080E7A12
+bls   @@Return                      ; 080E7A12
 strh  r7,[r5]                       ; 080E7A14
 mov   r0,r9                         ; 080E7A16
 bl    Sub080E61BC                   ; 080E7A18
 mov   r0,r10                        ; 080E7A1C
 cmp   r0,0x0                        ; 080E7A1E
-bne   @@Code080E7A32                ; 080E7A20
+bne   @@Return                      ; 080E7A20
 mov   r0,r9                         ; 080E7A22
 add   r0,0x22                       ; 080E7A24
 ldrb  r0,[r0]                       ; 080E7A26
 cmp   r0,0x0                        ; 080E7A28
-beq   @@Code080E7A32                ; 080E7A2A
+beq   @@Return                      ; 080E7A2A
 ldr   r0,=0x0300700C                ; 080E7A2C
 mov   r1,r10                        ; 080E7A2E
 str   r1,[r0]                       ; 080E7A30
-@@Code080E7A32:
+@@Return:
 pop   {r3-r5}                       ; 080E7A32
 mov   r8,r3                         ; 080E7A34
 mov   r9,r4                         ; 080E7A36
@@ -2775,7 +2776,7 @@ ldr   r0,=0x4886                    ; 080E7AF2
 add   r1,r5,r0                      ; 080E7AF4
 ldrh  r0,[r1]                       ; 080E7AF6
 cmp   r0,0x1E                       ; 080E7AF8
-bls   @@Code080E7B78                ; 080E7AFA
+bls   @@Return                      ; 080E7AFA
 mov   r0,0x0                        ; 080E7AFC
 strh  r0,[r1]                       ; 080E7AFE
 ldr   r0,=0x02010400                ; 080E7B00
@@ -2790,12 +2791,12 @@ mov   r0,r6                         ; 080E7B12
 bl    Sub080E61BC                   ; 080E7B14
 mov   r2,r9                         ; 080E7B18
 cmp   r2,0x0                        ; 080E7B1A
-bne   @@Code080E7B78                ; 080E7B1C
+bne   @@Return                      ; 080E7B1C
 mov   r0,r6                         ; 080E7B1E
 add   r0,0x22                       ; 080E7B20
 ldrb  r4,[r0]                       ; 080E7B22
 cmp   r4,0x0                        ; 080E7B24
-bne   @@Code080E7B78                ; 080E7B26
+bne   @@Return                      ; 080E7B26
 ldrh  r1,[r6,0x12]                  ; 080E7B28
 ldr   r2,=0x4888                    ; 080E7B2A
 add   r0,r5,r2                      ; 080E7B2C
@@ -2834,7 +2835,7 @@ mov   r1,0xD4                       ; 080E7B70
 lsl   r1,r1,0x1                     ; 080E7B72
 add   r0,r0,r1                      ; 080E7B74
 strh  r4,[r0]                       ; 080E7B76
-@@Code080E7B78:
+@@Return:
 pop   {r3-r4}                       ; 080E7B78
 mov   r8,r3                         ; 080E7B7A
 mov   r9,r4                         ; 080E7B7C
@@ -2853,7 +2854,7 @@ ldrh  r1,[r1]                       ; 080E7BD2
 mov   r6,r0                         ; 080E7BD4
 cmp   r1,0xD                        ; 080E7BD6
 beq   @@Code080E7BDC                ; 080E7BD8
-b     @@Code080E7CD8                ; 080E7BDA
+b     @@Return                      ; 080E7BDA
 @@Code080E7BDC:
 ldr   r5,=0x03002200                ; 080E7BDC
 ldr   r3,=0x48D0                    ; 080E7BDE
@@ -2970,7 +2971,7 @@ add   r5,0x1                        ; 080E7CD0
 cmp   r5,0x4                        ; 080E7CD2
 bls   @@Code080E7CB8                ; 080E7CD4
 str   r3,[r6]                       ; 080E7CD6
-@@Code080E7CD8:
+@@Return:
 pop   {r4-r7}                       ; 080E7CD8
 pop   {r0}                          ; 080E7CDA
 bx    r0                            ; 080E7CDC
@@ -2986,12 +2987,12 @@ beq   @@Code080E7D1E                ; 080E7D12
 mov   r0,r1                         ; 080E7D14
 bl    Sub080E61BC                   ; 080E7D16
 mov   r0,0x0                        ; 080E7D1A
-b     @@Code080E7D26                ; 080E7D1C
+b     @@Return_r0                   ; 080E7D1C
 @@Code080E7D1E:
 mov   r0,r1                         ; 080E7D1E
 bl    Sub080E61BC                   ; 080E7D20
 mov   r0,0x1                        ; 080E7D24
-@@Code080E7D26:
+@@Return_r0:
 pop   {r1}                          ; 080E7D26
 bx    r1                            ; 080E7D28
 .pool                               ; 080E7D2A
@@ -3030,13 +3031,13 @@ mov   r0,r4                         ; 080E7D72
 add   r0,0x22                       ; 080E7D74
 ldrb  r0,[r0]                       ; 080E7D76
 cmp   r5,r0                         ; 080E7D78
-bne   @@Code080E7D84                ; 080E7D7A
+bne   @@Return_0                    ; 080E7D7A
 bl    Sub080E7BC8                   ; 080E7D7C
 mov   r0,0x1                        ; 080E7D80
-b     @@Code080E7D86                ; 080E7D82
-@@Code080E7D84:
+b     @@Return_r0                   ; 080E7D82
+@@Return_0:
 mov   r0,0x0                        ; 080E7D84
-@@Code080E7D86:
+@@Return_r0:
 pop   {r4-r5}                       ; 080E7D86
 pop   {r1}                          ; 080E7D88
 bx    r1                            ; 080E7D8A
